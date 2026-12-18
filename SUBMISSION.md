@@ -5,34 +5,35 @@
 - `npm test`: 10 passed, 0 failed.
 - `npm run build`: passed; production files are in `dist/`.
 - The local storefront was opened successfully at `http://127.0.0.1:5173/`.
-- README and [DEMO_GUIDE.md](DEMO_GUIDE.md) label and explain browser-local demonstration mode; Supabase is not configured.
-- No Supabase project URL or anon key was available. Real authentication, per-user persistence, RLS and order transactions are not live-verified.
+- Supabase project `nkpqaykmbsjorwzpyluy` is provisioned, `supabase/schema.sql` completed successfully, and a database query verified 25 seeded products.
+- The local ignored `.env.local` and GitHub Actions repository secrets are configured with the browser-safe project URL and publishable key. The local production build passes with these values.
+- Live registration/login, RLS, per-user persistence, checkout transactions, stock reduction and admin operations remain unverified end to end. Checkout is simulated and no real payment is processed.
 - Public GitHub repository: `https://github.com/drabhishekkumar4u/scentstory` (public source tree verified while signed out).
-- Public GitHub Pages demonstration: `https://drabhishekkumar4u.github.io/scentstory/` (Actions build/test/deploy succeeded; storefront loaded while signed out with the demo-only disclosure visible).
-- Pages is configured to use GitHub Actions. Workflow run 50354600624 (attempt 2) succeeded.
+- Public GitHub Pages demonstration: `https://drabhishekkumar4u.github.io/scentstory/` (Actions build/test/deploy succeeded; storefront loaded while signed out with demo-only disclosure visible).
+- Pages is configured to use GitHub Actions. Hosted workflow: `https://github.com/drabhishekkumar4u/scentstory/actions/runs/50354600624` (attempt 2 succeeded).
 - The assignment email says to submit a public GitHub repo and public live URL through its Google Form by 8:00 PM IST. It does not describe email as a submission route.
 
-## 1. Configure the required backend
+## 1. Configured backend and outstanding smoke tests
 
-Create a Supabase project and run `supabase/schema.sql` in its SQL Editor. In the project settings, obtain the Project URL and browser-safe anon/publishable key. From PowerShell in this folder:
+The Supabase project has been created and the schema/seed applied. The local `.env.local` is ignored by Git. For another environment, obtain that project's Project URL and browser-safe publishable key and add:
 
 ```powershell
 Copy-Item .env.example .env.local
 ```
 
-Edit `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Never put a service-role key or OpenAI key in a `VITE_` variable. Restart the dev server and verify shopper registration, sign-in, cart persistence, checkout, selected-size stock reduction, order history, and admin add/edit with two separate user accounts. To grant admin, follow the final commented SQL instruction in `supabase/schema.sql`.
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env.local`. The GitHub Actions repository secrets with these names are configured for the Pages workflow. Never put a service-role key or OpenAI key in a `VITE_` variable. Restart the dev server and verify shopper registration, sign-in, cart persistence, checkout, selected-size stock reduction, order history, and admin add/edit with two separate user accounts. To grant admin, register the trusted account and follow the final commented SQL instruction in `supabase/schema.sql`.
 
-Without this backend setup, the site is local demo mode only and must not be represented as a production multi-user store.
+The schema and seed are configured. The interactive multi-user paths are not yet end-to-end verified, so do not represent them as production-tested.
 
-## 2. Static demo hosting without Supabase (demonstration only)
+## 2. GitHub Pages deployment
 
-The frontend can be statically hosted without Supabase, but it remains browser-local: accounts, cart, orders and reviews are not shared, and the demo admin selector is not authorization. Do not claim multi-user functionality. The GitHub Pages demonstration is deployed at the public URL above. To repeat the build locally:
+The Pages workflow reads the two repository secrets and builds with Supabase configured. After the workflow succeeds, verify the public site and account/order paths before claiming those flows pass. To repeat the build locally:
 
 ```powershell
 npm run build
 ```
 
-The production files are in `dist/`; pushes to `main` run the Pages workflow. Read [DEMO_GUIDE.md](DEMO_GUIDE.md) for the local walkthrough.
+The production files are in `dist/`; pushes to `main` run the repository Pages workflow. Read [DEMO_GUIDE.md](DEMO_GUIDE.md) for the walkthrough.
 
 ## 3. Production deployment with Supabase (Vercel example)
 
@@ -61,7 +62,7 @@ Public changes are already present in the repository. For future source edits, r
 
 ## 5. Submit the form
 
-Open the submission form linked in the Masai assignment email. It requires the signed-in email (or the checkbox to record it), **Your name** (select `Dr Abhishek Kumar Ramadhin`), **GitHub repo URL (public)**, **Live URL (public, opens with no password)**, and a required confirmation checkbox that the repo is public and live URL works in a private/incognito window. Both URLs above opened in a logged-out browser on 18 December 2026; repeat the check before confirming. Clearly disclose that Supabase is not configured and the site is browser-local. Do not claim that database-backed multi-user features passed.
+Open the submission form linked in the Masai assignment email. It requires the signed-in email (or the checkbox to record it), **Your name** (select `Dr Abhishek Kumar Ramadhin`), **GitHub repo URL (public)**, **Live URL (public, opens with no password)**, and a required confirmation checkbox that the repo is public and live URL works in private/incognito. Repeat the public check after the new Pages workflow succeeds. Disclose that checkout is simulated and live account/order flows have not yet been end-to-end verified.
 
 ## Remaining handoff item
 
