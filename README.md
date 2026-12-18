@@ -17,6 +17,7 @@ Masai Evaluation 1 perfume store. The assignment brief is linked in [the origina
 - **Local walkthrough:** see [DEMO_GUIDE.md](DEMO_GUIDE.md).
 - **Security review:** see [logs/SECURITY_REVIEW.md](logs/SECURITY_REVIEW.md); no live credentials were found.
 - **Claude session exports:** see [logs/SESSION_AVAILABILITY.md](logs/SESSION_AVAILABILITY.md); no matching export was found locally.
+- **Project coding guidance:** see [CLAUDE.md](CLAUDE.md). It is project documentation, not a session transcript.
 
 ## Run the application
 
