@@ -7,8 +7,9 @@
 - The local storefront was opened successfully at `http://127.0.0.1:5173/`.
 - README and [DEMO_GUIDE.md](DEMO_GUIDE.md) label and explain browser-local demonstration mode; Supabase is not configured.
 - No Supabase project URL or anon key was available. Real authentication, per-user persistence, RLS and order transactions are not live-verified.
-- A local Git repository exists on `main` with a source commit. The public repository is `https://github.com/drabhishekkumar4u/scentstory`; source push and live deployment are still pending. Do not present a local address as a public URL.
-- GitHub CLI and Vercel CLI are unavailable; the GitHub site in the checked browser is signed out. No existing hosting destination for this project was verified.
+- Public GitHub repository: `https://github.com/drabhishekkumar4u/scentstory` (public source tree verified while signed out).
+- Public GitHub Pages demonstration: `https://drabhishekkumar4u.github.io/scentstory/` (Actions build/test/deploy succeeded; storefront loaded while signed out with the demo-only disclosure visible).
+- Pages is configured to use GitHub Actions. Workflow run 50354600624 (attempt 2) succeeded.
 - The assignment email says to submit a public GitHub repo and public live URL through its Google Form by 8:00 PM IST. It does not describe email as a submission route.
 
 ## 1. Configure the required backend
@@ -25,13 +26,13 @@ Without this backend setup, the site is local demo mode only and must not be rep
 
 ## 2. Static demo hosting without Supabase (demonstration only)
 
-The frontend can be statically hosted without Supabase, but it remains browser-local: accounts, cart, orders and reviews are not shared, and the demo admin selector is not authorization. Do not claim multi-user functionality. If an already-authenticated static host and a suitable site/domain are available, build the site and upload the **contents** of `dist/` to that site's web root:
+The frontend can be statically hosted without Supabase, but it remains browser-local: accounts, cart, orders and reviews are not shared, and the demo admin selector is not authorization. Do not claim multi-user functionality. The GitHub Pages demonstration is deployed at the public URL above. To repeat the build locally:
 
 ```powershell
 npm run build
 ```
 
-The production files are in `dist/`. A public host/domain and account are not verified in this workspace, so this is an instruction only; no site is deployed. Read [DEMO_GUIDE.md](DEMO_GUIDE.md) for the local walkthrough.
+The production files are in `dist/`; pushes to `main` run the Pages workflow. Read [DEMO_GUIDE.md](DEMO_GUIDE.md) for the local walkthrough.
 
 ## 3. Production deployment with Supabase (Vercel example)
 
@@ -49,7 +50,7 @@ During Vercel setup choose Vite (or configure build command `npm run build` and 
 
 ## 4. Create and publish the GitHub repository
 
-Only after owner approval to publish, from this folder:
+The approved public repository already exists and contains the project source. It was populated through GitHub's authenticated file API after the local Git credential helper failed. A normal local push may still require repairing the credential helper; no repository creation is needed.
 
 ```powershell
 git add README.md PLAN.md SUBMISSION.md logs src supabase test index.html package.json package-lock.json vite.config.js .gitignore .env.example
@@ -70,7 +71,7 @@ If Git reports missing author identity, set the correct local `user.name` and `u
 
 ## 5. Submit the form
 
-Open the submission form linked in the Masai assignment email. It requires the signed-in email (or the checkbox to record it), **Your name** (select `Dr Abhishek Kumar Ramadhin`), **GitHub repo URL (public)**, **Live URL (public, opens with no password)**, and a required confirmation checkbox that the repo is public and the live URL works in a private/incognito window. Submit only actual public URLs. Do not submit `localhost`, an unpushed repository, or a password-protected preview. The form link is in the email titled **“Evaluation 1: Your project brief (ScentStory)”** from Abdul.
+Open the submission form linked in the Masai assignment email. It requires the signed-in email (or the checkbox to record it), **Your name** (select `Dr Abhishek Kumar Ramadhin`), **GitHub repo URL (public)**, **Live URL (public, opens with no password)**, and a required confirmation checkbox that the repo is public and live URL works in a private/incognito window. Both URLs above opened in a logged-out browser on 18 December 2026; repeat the check before confirming. Clearly disclose that Supabase is not configured and the site is browser-local. Do not claim that database-backed multi-user features passed.
 
 ## Remaining handoff item
 
