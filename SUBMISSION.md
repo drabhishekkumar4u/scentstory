@@ -48,26 +48,16 @@ npx vercel --prod
 
 During Vercel setup choose Vite (or configure build command `npm run build` and output directory `dist`). Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel Project Settings → Environment Variables for Production, then redeploy. Configure the deployed URL in Supabase Auth → URL Configuration (Site URL and allowed redirect URLs). Verify signup/login and order flow on the public URL. The commands above are instructions only; no deployment was run.
 
-## 4. Create and publish the GitHub repository
+## 4. Repository and deployment status
 
-The approved public repository already exists and contains the project source. It was populated through GitHub's authenticated file API after the local Git credential helper failed. A normal local push may still require repairing the credential helper; no repository creation is needed.
+The approved public repository already exists and contains the project source. It was populated through GitHub's authenticated file API after the local Git credential helper failed. Local Git push may still require fixing the credential helper; no additional `gh repo create` is needed.
 
 ```powershell
-git add README.md PLAN.md SUBMISSION.md logs src supabase test index.html package.json package-lock.json vite.config.js .gitignore .env.example
 git status
-git commit -m "Complete ScentStory perfume storefront"
-gh repo create scentstory --public --source . --remote origin --push
+git log -3 --oneline
 ```
 
-Before publishing, confirm `git status` contains no `.env.local`, secrets, `node_modules`, or `dist`. `.gitignore` excludes those environment/build folders. If GitHub CLI is unavailable, create an empty public repository on GitHub and use:
-
-```powershell
-git remote add origin https://github.com/YOUR_USERNAME/scentstory.git
-git push -u origin HEAD
-```
-
-Replace `YOUR_USERNAME` with the actual account; do not use the placeholder literally.
-If Git reports missing author identity, set the correct local `user.name` and `user.email` first.
+Public changes are already present in the repository. For future source edits, review `git status`, commit the changes, and push to `main` using an authenticated Git client; the GitHub Actions workflow will run tests/build and publish the Pages demo. The current local Git credential helper failed in this environment, so use GitHub's authenticated interface or repair Git credentials before a local push.
 
 ## 5. Submit the form
 
