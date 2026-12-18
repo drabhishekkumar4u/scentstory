@@ -21,7 +21,7 @@ Last run: 2026-12-18 (local Windows environment).
 
 `npm run build`: passed with Vite 6.4.6.
 
-AI scent recommendations and review summaries have authenticated Supabase Edge Function source, but no `OPENAI_API_KEY`, model, or Supabase project is configured. Real AI output remains unverified and unavailable until configured. No deployment was performed.
+AI scent recommendations and review summaries have authenticated Supabase Edge Function source, but no `OPENAI_API_KEY`, model, or Supabase project is configured. Real AI output remains unverified and unavailable until configured.
 
-The app was started locally and the storefront rendered with all 25 catalog cards, filters, size options and the discovery set visible. The public source repository exists, but source push and live deployment remain pending. The assignment’s submission form requires both public links; do not submit until each is verified.
+The app was started locally and the storefront rendered with all 25 catalog cards, filters, size options and discovery set visible. GitHub Actions run 50354600624 (attempt 2) passed hosted tests and build and deployed GitHub Pages. The public demo and repository were opened while signed out; the live page displayed all 25 products and the demo-only disclosure. Supabase-dependent features remain unverified.
 
