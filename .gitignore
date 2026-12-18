@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.vercel/
+.netlify/
+.DS_Store
+*.log
+*.zip
+.env
+.env.*
+!.env.example
+
