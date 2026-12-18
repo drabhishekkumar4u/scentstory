@@ -2,7 +2,7 @@
 
 ## What this demonstrates
 
-This is a **browser-local demonstration**. Supabase is not configured. The catalogue starts with 25 sample perfumes. Account state, cart, orders, reviews, and local admin product changes are saved in the current browser's local storage; they are not shared with another browser or user. Do not use real passwords, claim that accounts are secure, or describe this as a live multi-user store. Checkout only records a fake demo order and takes no payment.
+Supabase is configured and seeded with 25 perfumes. When the project URL and publishable key are present, account, cart, order, review, and product data use Supabase; without them, the app falls back to browser-local demo storage. Live Auth and order flows still need end-to-end testing. Checkout only records a simulated order and takes no payment.
 
 ## Start it
 
@@ -15,6 +15,8 @@ npm run dev
 
 Open the `Local` URL printed by Vite, usually `http://localhost:5173/`. Keep the terminal running while presenting.
 
+In the configured project environment, `.env.local` is already set and ignored by Git. On another machine, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env.local` from the Supabase project settings before starting Vite. Without these values, the app uses browser-local mode.
+
 ## Walkthrough
 
 1. Browse the 25-perfume catalogue; combine family, gender, search and price filters.
@@ -23,7 +25,7 @@ Open the `Local` URL printed by Vite, usually `http://localhost:5173/`. Keep the
 4. Try the 2 ml sample and the three-sample discovery set.
 5. Continue to checkout, enter a demo address, select either demo payment option, and confirm. No payment is taken.
 6. Open My orders to see the browser-local demo order.
-7. To show local admin catalogue editing, open My account, choose **Admin preview**, and use non-sensitive test-only form values. This is a demo shortcut, not real authorization.
+7. Admin catalogue editing requires a registered account promoted to `admin` in `public.profiles`; the browser-local Admin preview selector appears only when Supabase is not configured.
 
 ## Reset demo data
 
@@ -36,5 +38,5 @@ npm test
 npm run build
 ```
 
-The local tests cover domain logic only. They do not validate Supabase, multi-user access, public hosting, or live inventory updates.
+The local tests cover domain logic only. They do not validate multi-user access, public hosting, or live inventory updates. The database schema and seed were applied; use two separate accounts to verify Auth, RLS, order persistence and selected-size stock reduction before describing those flows as verified.
 
