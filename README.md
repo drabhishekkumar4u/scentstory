@@ -6,7 +6,9 @@ Masai Evaluation 1 perfume store. The assignment brief is linked in [the origina
 
 ## Submission details
 
-- **Live URL:** Not deployed yet. When the GitHub Pages workflow completes, use the verified public URL recorded here; until then, no live URL exists.
+- **Public demonstration:** https://drabhishekkumar4u.github.io/scentstory/ (GitHub Pages deployment succeeded; opened while signed out on 18 December 2026.)
+- **Public source:** https://github.com/drabhishekkumar4u/scentstory
+- **Limitations:** Browser-local demonstration only. Supabase is not configured; data is not shared across users/devices, demo login/admin are not secure, and there is no live multi-user backend. AI features need Supabase/OpenAI credentials.
 - **Stack:** React 18, Vite 6, JavaScript, Lucide React, Supabase JS.
 - **Database:** Supabase Postgres, Auth, Row Level Security and SQL functions. Local demo mode uses browser storage.
 - **Beyond the minimum:** individual 2 ml samples, 3-sample discovery set, gift wrap/message, location-assisted city/PIN, review ratings, optional AI scent recommendations and AI review summaries.
@@ -86,6 +88,6 @@ The 10 local domain tests cover combined filters, size pricing, cart line groupi
 | Selected-size stock reduction on order | Partial — transaction and domain logic present; only local logic tested |
 | AI scent finder and review summary | Partial — Edge Function source present; API credentials/configuration missing |
 
-The assignment email requires a public GitHub repository and public live link submitted through its form. A public repository is being prepared; the live demo URL will be added only after deployment and verification. Logs contain a Codex QA report; no Claude Code session export is available.
+The project has a public GitHub repository and public GitHub Pages demonstration. Both opened successfully without a GitHub login. The demonstration is explicitly labelled and must not be described as a production multi-user store. Logs contain a Codex QA report; no Claude Code session export is available.
 
-No live URL or Claude Code session export is available. The assignment asks for README.md, PLAN.md, a logs/ folder with exported sessions, and a README Pass/Fail test list. logs/ contains the local QA report; this work was done in Codex, so it cannot produce a Claude Code /export session file. Remove all secrets before any later GitHub push.
+The assignment asks for README.md, PLAN.md, a logs/ folder with exported sessions, and a README Pass/Fail test list. `logs/` contains the actual Codex QA report and an availability note; no Claude Code `/export` session file was available, and none is fabricated here.
