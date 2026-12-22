@@ -45,12 +45,13 @@ export function calculateSubtotal(cart, hasDiscoverySet, giftWrap) {
   return cart.reduce((sum, line) => sum + line.price * line.qty, 0) + (hasDiscoverySet ? 299 : 0) + (giftWrap ? 49 : 0)
 }
 
-export function decrementStock(products, lines) {
+// `discoverySet` is the list of product ids in the ₹299 set; each one uses up a 2 ml sample.
+export function decrementStock(products, lines, discoverySet = []) {
   return products.map(product => {
     const purchasedSampleCount = lines.filter(line => line.productId === product.id && line.ml === 2).reduce((n, line) => n + line.qty, 0)
     return {
       ...product,
-      sample_stock: (product.sample_stock || 0) - purchasedSampleCount,
+      sample_stock: (product.sample_stock || 0) - purchasedSampleCount - (discoverySet.includes(product.id) ? 1 : 0),
       sizes: (product.sizes || []).map(size => {
         const purchased = lines.filter(line => line.productId === product.id && line.ml === size.ml).reduce((n, line) => n + line.qty, 0)
         return purchased ? { ...size, stock: size.stock - purchased } : size

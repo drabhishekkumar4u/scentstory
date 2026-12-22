@@ -50,7 +50,8 @@ The Supabase project `nkpqaykmbsjorwzpyluy` is configured. Its schema and seed h
 1. The configured database was set up from `supabase/schema.sql`, which creates catalog, stock, user cart, profiles, orders, reviews, RLS policies and the atomic `place_order` function; it also seeds 25 perfumes.
 2. In another environment, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from that project's browser-safe URL and publishable key. The Pages workflow reads repository Actions secrets with those names.
 3. Restart the dev server and register a shopper account. Email confirmation may be required by the Supabase Auth settings.
-4. To grant admin access, register the trusted account, then run the final commented SQL statement in `supabase/schema.sql` for that exact account email. Role selection is disabled when Supabase is configured.
+4. If the database was set up before 22 December 2026, run `supabase/updates/2026-12-22-discovery-set-stock.sql` once in the SQL editor so discovery sets reduce sample stock.
+5. To grant admin access, register the trusted account, then run the final commented SQL statement in `supabase/schema.sql` for that exact account email. Role selection is disabled when Supabase is configured.
 
 The SQL place_order function validates inventory, price and address, records the selected demo payment method, writes order rows and decrements only the purchased size/sample stock in one transaction. The cart is stored per authenticated user. RLS limits cart and order access to their owner; admins can manage products and review orders.
 
@@ -82,6 +83,7 @@ The local domain tests cover combined filters, size pricing, cart line grouping,
 | Product catalogue with at least 25 perfumes and 6 brands | Pass — 25 demo products, 8 brands |
 | Search and family/gender/price filters | Pass — covered by local tests and storefront |
 | Product details and size-specific prices | Pass — details and 30/50/100 ml selectors implemented |
+| Sign-in required for bag, checkout and order history | Pass — browser-tested against a simulated Supabase; not live-tested |
 | Per-user database cart | Partial — schema/client configured; not live-tested |
 | Fake-payment checkout | Partial — simulated payment; persistence path configured, not live-tested |
 | User order history and private access | Partial — schema/RLS/client configured; not live-tested |

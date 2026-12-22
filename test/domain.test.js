@@ -67,3 +67,10 @@ test('three-item sample discovery set contributes ₹299 to total', () => {
   assert.equal(calculateSubtotal([],true,false),299)
 })
 
+
+test('discovery set uses one 2 ml sample of each chosen perfume, on top of single samples', () => {
+  const cart=addCartLine([],products[0],2).cart
+  const updated=decrementStock(products,cart,['cedar','rose'])
+  assert.deepEqual(updated.map(p=>p.sample_stock),[6,5])
+  assert.deepEqual(updated[0].sizes.map(s=>s.stock),[5,3,2])
+})
