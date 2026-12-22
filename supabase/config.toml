@@ -1,0 +1,13 @@
+# Local project label used by the Supabase CLI (not the live project reference).
+project_id = "scentstory"
+
+# Edge Function settings used by `supabase functions deploy`.
+# The store calls these functions with a publishable key, which Supabase's built-in
+# JWT check does not accept, so that check is off and each function checks access itself:
+# scent-finder requires a signed-in user; review-summary reads only public reviews.
+
+[functions.scent-finder]
+verify_jwt = false
+
+[functions.review-summary]
+verify_jwt = false

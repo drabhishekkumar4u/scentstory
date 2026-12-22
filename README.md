@@ -1,97 +1,132 @@
 # ScentStory
 
-Masai Evaluation 1 perfume store. The assignment brief is linked in [the original ScentStory email](https://docs.google.com/document/d/1nENwbQTfRv12RjA4b8ye3IHX4I0aOMgUxijSQyqhlEw/view).
+An online perfume store built for Masai LEAP AI Residency, Evaluation 1.
 
-> **Backend configured; live account and order flows remain unverified.** The Supabase project is provisioned, the schema and 25-product seed are applied, and the local app plus GitHub Actions have browser-safe project configuration. Checkout is simulated and takes no payment. An administrator account must be explicitly promoted after registration. Do not claim remaining flows are production-verified.
+## Live URL
 
-## Submission details
+**https://drabhishekkumar4u.github.io/scentstory/**
 
-- **Public demonstration:** https://drabhishekkumar4u.github.io/scentstory/ (GitHub Pages deployment succeeded and the page loaded in a logged-out browser session on 18 December 2026.)
-- **Public source:** https://github.com/drabhishekkumar4u/scentstory
-- **Limitations:** Supabase is configured, but registration/login, per-user persistence, stock reduction and admin operations have not yet been end-to-end tested. Checkout is simulated; no real payment is taken. AI features still require an OpenAI key and deployed Edge Functions.
-- **Stack:** React 18, Vite 6, JavaScript, Lucide React, Supabase JS.
-- **Database:** Supabase Postgres, Auth, Row Level Security and SQL functions. Local demo mode uses browser storage.
-- **Beyond the minimum:** individual 2 ml samples, 3-sample discovery set, gift wrap/message, location-assisted city/PIN, review ratings, optional AI scent recommendations and AI review summaries.
-- **Test checklist:** see [logs/TEST_RESULTS.md](logs/TEST_RESULTS.md). Local domain tests and production build are runnable; cloud Auth and order workflows still need end-to-end testing.
-- **Deployment/submission handoff:** see [SUBMISSION.md](SUBMISSION.md) for exact gated steps and current blockers.
-- **Local walkthrough:** see [DEMO_GUIDE.md](DEMO_GUIDE.md).
-- **Security review:** see [logs/SECURITY_REVIEW.md](logs/SECURITY_REVIEW.md). `.env.local` is ignored by Git; the browser uses only Supabase's publishable key, never a service-role key.
-- **Claude session exports:** see [logs/SESSION_AVAILABILITY.md](logs/SESSION_AVAILABILITY.md). Step 2 (perfume photos) has a genuine `/export` in [logs/02-photos-transcript.md](logs/02-photos-transcript.md). The step 1 export is missing, and the original Codex build has none.
-- **Project coding guidance:** see [CLAUDE.md](CLAUDE.md). It is project documentation, not a session transcript.
+It is public and opens in a private or incognito window without a password. Source code: https://github.com/drabhishekkumar4u/scentstory
 
-## Run the application
+Checkout uses a **fake payment**: no card details are collected and no money is charged.
 
-Requirements: Node.js 20 or newer and npm.
+## Tech stack
 
-~~~powershell
-cd path\to\scentstory
+- React 18 and Vite 6, in plain JavaScript, with Lucide icons
+- Supabase JS client
+- GitHub Pages hosting, deployed by GitHub Actions (`.github/workflows/pages.yml` runs the tests and build first)
+- Supabase Edge Functions (Deno) for the AI features
+- AI model: Google Gemini `gemini-3.8-flash` on the free tier, through Gemini's OpenAI-compatible endpoint
+
+## Database used
+
+**Supabase** (Postgres):
+
+- Supabase Auth for sign-up and log-in.
+- Row-level security, so each shopper sees only their own cart and orders, and only admins can change products.
+- An SQL function, `place_order`, that checks stock and price and lowers stock in one step.
+
+Tables: `products`, `profiles`, `cart_items`, `orders`, `order_items`, `reviews`. The full schema and seed data are in `supabase/schema.sql`; later changes are in `supabase/updates/`.
+
+## What is in it
+
+**The 8 core features:**
+
+1. Sign up and log in
+2. Product list from the database
+3. Search and filters
+4. Product page
+5. Cart saved per user
+6. Checkout with a fake payment
+7. Order history
+8. Admin page to add and edit perfumes
+
+**ScentStory rules:**
+
+- 25 perfumes from 9 brands.
+- Each perfume has top, heart and base notes and a family (Floral, Woody, Fresh or Spicy).
+- 30, 50 and 100 ml sizes, each with its own price and stock, plus 2 ml samples.
+- Filters for family, gender and price.
+
+## What I added beyond the minimum
+
+- **Roles and private pages:** you must sign in to use the bag, checkout and orders, and the admin page is for admins only.
+- **Use my location:** fills in the city and PIN code at checkout.
+- **Discovery set:** any 3 samples for ₹299.
+- **Gift wrap:** ₹49, with a message of up to 150 characters.
+- **Reviews** with star ratings.
+- **AI scent finder:** describe the smells you like and the occasion. The AI (Gemini) suggests 3 ScentStory perfumes and lists the notes that match.
+  - The function rejects any perfume or note that is not in the catalogue.
+  - If the AI is unavailable, or you are signed out, the store matches notes locally and says so.
+- **AI review summary:** once a perfume has 3 or more reviews, a "Customers say" box shows 2–3 sentences and 3–4 tags.
+  - It is labelled "AI-generated from customer reviews".
+  - It refreshes when a review is added.
+- A different photo for each of the 25 perfumes.
+
+## Test list
+
+These checks were run on 22 December 2026. "Live" means the public site, opened in a fresh browser profile with no sign-in.
+
+| # | What I checked | Result | How |
+|---:|---|---|---|
+| 1 | The store loads 25 perfumes from 9 brands from the database, signed out | **Pass** | Live |
+| 2 | Family = Woody plus Gender = Men shows only the 3 woody men's perfumes | **Pass** | Live; the same 3 the database holds |
+| 3 | Changing the size changes the price (30 ml ₹499, 50 ml ₹899, 100 ml ₹1,399 on the first perfume) | **Pass** | Live, plus domain tests |
+| 4 | The product page shows top, heart and base notes | **Pass** | Live |
+| 5 | Wrong use: searching for nonsense ("zzqqxx") shows "No notes found just yet." instead of breaking | **Pass** | Live |
+| 6 | Wrong use: pressing "Add to bag" while signed out opens sign-in, and the bag stays empty | **Pass** | Live |
+| 7 | Wrong use: signing in with a wrong password shows "Invalid login credentials" and does not sign in | **Pass** | Live |
+| 8 | Placing an order lowers stock for the chosen size only, and a discovery set lowers sample stock | **Pass** (local copy) | Domain tests, plus `place_order` run on a local PostgreSQL copy of the schema. Not yet run on the live site, because it would create a real order. |
+| 9 | AI functions: they suggest 3 real catalogue perfumes with matching notes, reject an invented perfume, refuse signed-out visitors, and refuse a summary for fewer than 3 reviews | **Pass** (local) | `npm run test:functions` against a stand-in Gemini |
+| 10 | The AI features answer on the live site | **Fail** (not live yet) | The functions are not deployed and the Gemini key is not set yet, so the live site shows the local note-match fallback. See "Turn on the AI" below. |
+
+`npm test`: 11 passed, 0 failed. `npm run test:functions`: 4 tests (8 steps) passed. `npm run build`: passed.
+
+Not yet tested on the live site, because these would create real accounts and data: sign-up, the saved cart, a real order, order history, and an admin adding a perfume. Older notes are in [logs/TEST_RESULTS.md](logs/TEST_RESULTS.md).
+
+## Run it on your computer
+
+You need Node.js 20 or newer.
+
+```sh
 npm ci
 npm run dev
-~~~
+```
 
-Open the local address Vite prints, normally http://localhost:5173.
+To connect your own Supabase project, copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Use only the browser-safe publishable key. Without these values, the app runs in browser-only demo mode.
 
-## Test and build
-
-~~~powershell
+```sh
 npm test
+npm run test:functions
 npm run build
-npm run preview
-~~~
+```
 
-## Local and connected modes
+## Turn on the AI (owner steps)
 
-Without Supabase configuration the app runs with 25 sample perfumes and keeps accounts, cart, orders and reviews in this browser only. With the project URL and publishable key configured, the app uses Supabase Auth and the database. The configured project is seeded with 25 perfumes. Checkout remains a simulation. Follow [DEMO_GUIDE.md](DEMO_GUIDE.md) for the walkthrough.
+1. In Google AI Studio, create an API key.
+2. In the Supabase dashboard, open **Edge Functions → Secrets**. Add a secret named **`GEMINI_API_KEY`** whose value is the key.
+3. Deploy the two functions with JWT verification turned off. The store uses a publishable key, which the built-in check does not accept; each function checks access itself.
 
-## Configure Supabase
+   ```sh
+   npx supabase login
+   npx supabase link --project-ref <your project reference>
+   npx supabase functions deploy scent-finder --no-verify-jwt
+   npx supabase functions deploy review-summary --no-verify-jwt
+   ```
 
-The Supabase project `nkpqaykmbsjorwzpyluy` is configured. Its schema and seed have been applied, and the ignored `.env.local` plus repository Actions secrets contain the browser-safe project URL and publishable key. Never copy a service-role key into the browser.
+4. Optional: to use a different Gemini model, add a `GEMINI_MODEL` secret.
 
-1. The configured database was set up from `supabase/schema.sql`, which creates catalog, stock, user cart, profiles, orders, reviews, RLS policies and the atomic `place_order` function; it also seeds 25 perfumes.
-2. In another environment, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from that project's browser-safe URL and publishable key. The Pages workflow reads repository Actions secrets with those names.
-3. Restart the dev server and register a shopper account. Email confirmation may be required by the Supabase Auth settings.
-4. If the database was set up before 22 December 2026, run `supabase/updates/2026-12-22-discovery-set-stock.sql` once in the SQL editor so discovery sets reduce sample stock.
-5. To grant admin access, register the trusted account, then run the final commented SQL statement in `supabase/schema.sql` for that exact account email. Role selection is disabled when Supabase is configured.
+The key never goes in the code, in GitHub or in the browser.
 
-The SQL place_order function validates inventory, price and address, records the selected demo payment method, writes order rows and decrements only the purchased size/sample stock in one transaction. The cart is stored per authenticated user. RLS limits cart and order access to their owner; admins can manage products and review orders.
+On the free tier, Google may use the text sent to Gemini to improve its products. That text is the scent descriptions and review text; reviewer names and emails are not attached.
 
-Checkout is a fake payment demonstration only. It does not collect card details or charge money.
+## Other files
 
-## Configure real AI features (optional)
-
-The scent finder and review summary have Supabase Edge Function source in supabase/functions. The app has local note matching as a fallback. Real AI requires a Supabase project, signed-in user, deployment of both functions and server-side OPENAI_API_KEY plus OPENAI_MODEL secrets. Neither credential was found, so no AI request can run yet. Never put the OpenAI key in a VITE_ variable or browser code.
-
-After configuring the Supabase CLI for your project, the owner can deploy the functions and set secrets:
-
-~~~powershell
-supabase functions deploy scent-finder
-supabase functions deploy review-summary
-supabase secrets set OPENAI_API_KEY=your-key OPENAI_MODEL=your-supported-model
-~~~
-
-The Edge Functions call the OpenAI Responses API from the server, verify the signed-in user, and use the database catalogue/reviews as their source data. The configured model must be enabled for the OpenAI account.
-
-## QA notes
-
-The local domain tests cover combined filters, size pricing, cart line grouping, stock caps, removals, subtotal, selected-size stock reduction, sample stock and discovery-set pricing. Test results are recorded in `logs/TEST_RESULTS.md`. Supabase setup and the 25-row seed are verified. Live Auth, RLS, per-user cart/order persistence and transactional stock reduction still need end-to-end user testing. AI output remains unavailable until an OpenAI key and Edge Functions are configured.
-
-### Masai acceptance checklist
-
-| Check | Result |
-|---|---|
-| Shopper registration/login flow | Partial — Supabase configured; not end-to-end tested |
-| Product catalogue with at least 25 perfumes and 6 brands | Pass — 25 demo products, 8 brands |
-| Search and family/gender/price filters | Pass — covered by local tests and storefront |
-| Product details and size-specific prices | Pass — details and 30/50/100 ml selectors implemented |
-| Sign-in required for bag, checkout and order history | Pass — browser-tested against a simulated Supabase; not live-tested |
-| Per-user database cart | Partial — schema/client configured; not live-tested |
-| Fake-payment checkout | Partial — simulated payment; persistence path configured, not live-tested |
-| User order history and private access | Partial — schema/RLS/client configured; not live-tested |
-| Admin add/edit products and protected route | Partial — requires trusted account registration and admin promotion; not live-tested |
-| Selected-size stock reduction on order | Partial — SQL transaction and local logic present; live order not tested |
-| AI scent finder and review summary | Partial — Edge Function source present; requires OpenAI key and deployed functions |
-
-The project has a public GitHub repository and a public GitHub Pages demonstration, both opened successfully without a GitHub login. The Pages deployment must be rerun after adding Supabase build variables. Checkout is simulated and cloud account/order flows remain unverified. Logs contain a Codex QA report and a genuine Claude Code export for repair step 2; the step 1 export is missing.
-
-The assignment asks for README.md, PLAN.md, a logs/ folder with exported sessions, and a README Pass/Fail test list. `logs/` contains the actual Codex QA report, an availability note, and a genuine Claude Code `/export` for repair step 2 (`logs/02-photos-transcript.md`). The step 1 export is missing and the original Codex build has none; none is fabricated here.
-
+- [CLAUDE.md](CLAUDE.md): the rules and context given to Claude Code.
+- [PLAN.md](PLAN.md): the build plan.
+- [SUBMISSION.md](SUBMISSION.md): submission notes and what is unfinished.
+- [logs/](logs/): session logs.
+  - The repair step 2 session (perfume photos) is a genuine Claude Code `/export`: [logs/02-photos-transcript.md](logs/02-photos-transcript.md).
+  - The original build was done in Codex, which has no Claude export.
+  - The step 1 export is missing.
+  - See [logs/SESSION_AVAILABILITY.md](logs/SESSION_AVAILABILITY.md).
