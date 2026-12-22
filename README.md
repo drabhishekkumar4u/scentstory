@@ -16,7 +16,7 @@ Masai Evaluation 1 perfume store. The assignment brief is linked in [the origina
 - **Deployment/submission handoff:** see [SUBMISSION.md](SUBMISSION.md) for exact gated steps and current blockers.
 - **Local walkthrough:** see [DEMO_GUIDE.md](DEMO_GUIDE.md).
 - **Security review:** see [logs/SECURITY_REVIEW.md](logs/SECURITY_REVIEW.md). `.env.local` is ignored by Git; the browser uses only Supabase's publishable key, never a service-role key.
-- **Claude session exports:** see [logs/SESSION_AVAILABILITY.md](logs/SESSION_AVAILABILITY.md); no matching export was found locally.
+- **Claude session exports:** see [logs/SESSION_AVAILABILITY.md](logs/SESSION_AVAILABILITY.md). Step 2 (perfume photos) has a genuine `/export` in [logs/02-photos-transcript.md](logs/02-photos-transcript.md). The step 1 export is missing, and the original Codex build has none.
 - **Project coding guidance:** see [CLAUDE.md](CLAUDE.md). It is project documentation, not a session transcript.
 
 ## Run the application
@@ -91,7 +91,7 @@ The local domain tests cover combined filters, size pricing, cart line grouping,
 | Selected-size stock reduction on order | Partial — SQL transaction and local logic present; live order not tested |
 | AI scent finder and review summary | Partial — Edge Function source present; requires OpenAI key and deployed functions |
 
-The project has a public GitHub repository and a public GitHub Pages demonstration, both opened successfully without a GitHub login. The Pages deployment must be rerun after adding Supabase build variables. Checkout is simulated and cloud account/order flows remain unverified. Logs contain a Codex QA report; no Claude Code session export is available.
+The project has a public GitHub repository and a public GitHub Pages demonstration, both opened successfully without a GitHub login. The Pages deployment must be rerun after adding Supabase build variables. Checkout is simulated and cloud account/order flows remain unverified. Logs contain a Codex QA report and a genuine Claude Code export for repair step 2; the step 1 export is missing.
 
-The assignment asks for README.md, PLAN.md, a logs/ folder with exported sessions, and a README Pass/Fail test list. `logs/` contains the actual Codex QA report and an availability note; no Claude Code `/export` session file was available, and none is fabricated here.
+The assignment asks for README.md, PLAN.md, a logs/ folder with exported sessions, and a README Pass/Fail test list. `logs/` contains the actual Codex QA report, an availability note, and a genuine Claude Code `/export` for repair step 2 (`logs/02-photos-transcript.md`). The step 1 export is missing and the original Codex build has none; none is fabricated here.
 

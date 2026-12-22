@@ -66,5 +66,5 @@ Open the submission form linked in the Masai assignment email. It requires the s
 
 ## Remaining handoff item
 
-The brief requests Claude Code session exports under `logs/`. This implementation was completed in Codex, and no Claude Code `/export` transcript is available. `logs/TEST_RESULTS.md` records the actual local QA results and blockers; it is not a substitute for the requested Claude export.
+The brief requests Claude Code session exports under `logs/`. The original build was completed in Codex, so it has no Claude Code export. Repair step 2 (perfume photos) has a genuine `/export` in `logs/02-photos-transcript.md`. The export for repair step 1 is still missing; add it before submitting if it can be exported from where that session ran. `logs/TEST_RESULTS.md` records the actual local QA results and blockers; it is not a substitute for the requested Claude export.
 
