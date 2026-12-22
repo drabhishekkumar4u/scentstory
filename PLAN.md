@@ -28,6 +28,7 @@
 - [x] OpenAI-backed scent finder and review summary source code, behind authenticated Supabase Edge Functions.
 - [ ] Configure Supabase project URL and anon key, run schema.sql, create shopper/admin accounts, verify RLS and order flows.
 - [ ] Configure OPENAI_API_KEY and OPENAI_MODEL as Supabase function secrets, deploy functions, verify genuine AI output.
+  - Update 22 Dec 2026: the AI provider changed to Google Gemini's free tier (owner's choice). Both functions were rewritten for Gemini and tested locally; the owner still needs to add the GEMINI_API_KEY secret and deploy them.
 - [ ] Obtain approval before deployment/publication; then add the live URL and public repository URL to this README.
 
 ## Required handoff material
