@@ -2,6 +2,8 @@
 
 **What this file is:** a written summary of the Claude Code session for step 2, prepared by Claude on 2026-12-22. It is **not** a `/export` transcript: `/export` was not available in this environment ("/export isn't available in this environment."). The user's requests are quoted word for word. Claude's replies and tool output are summarised, not copied.
 
+**Genuine export:** the real `/export` transcript of this session is in [`02-photos-transcript.md`](02-photos-transcript.md).
+
 **Left out on purpose:** keys, passwords, tokens, the GitHub device sign-in code, the Supabase project ID and email addresses. Messages that were only a photo of the screen are described, not included.
 
 - Branch: `claude/unique-perfume-photos`, based on `claude/login-gate-order-privacy-sample-stock` (PR #1 was still open and unmerged).
