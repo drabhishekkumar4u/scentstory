@@ -25,3 +25,15 @@ AI scent recommendations and review summaries have authenticated Supabase Edge F
 
 The app was started locally and the storefront rendered with all 25 catalog cards, filters, size options and discovery set visible. GitHub Actions run 50354600624 (attempt 2) passed hosted tests and build and deployed GitHub Pages. The public demo and repository were opened while signed out; the live page displayed all 25 products and the demo-only disclosure. Supabase-dependent features remain unverified.
 
+
+## Update: 2026-12-22
+
+Sign-in gate, sign-out privacy and discovery-set stock. None of this was run against the live Supabase project.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Domain tests and production build | PASS | `npm test`: 11 passed, 0 failed; `npm run build` |
+| Signed-out visitor opening the bag, adding to the bag, building a discovery set or opening orders gets the sign-in panel | PASS | Chromium, simulated Supabase and browser-only demo |
+| After sign-out, no order or address stays in the browser, and the next shopper's checkout is blank | PASS | Chromium, simulated Supabase |
+| `place_order` takes one 2 ml sample per discovery-set perfume and refuses when stock is short | PASS | Local PostgreSQL 16: original schema, then the update file |
+| The same flows on the live Supabase project | NOT RUN | Needs the SQL update and real accounts |
