@@ -35,6 +35,6 @@
 - [x] README.md: stack, database, setup commands, extra features, and test checklist link.
 - [x] PLAN.md.
 - [x] logs/TEST_RESULTS.md with local test results.
-- [ ] Claude Code /export session files: this work was completed in Codex, so no Claude session export is available.
+- [ ] Claude Code /export session files: step 2 (photos) is exported in logs/02-photos-transcript.md; the step 1 export is missing; the original build was done in Codex, so it has no Claude export. See logs/SESSION_AVAILABILITY.md.
 - [ ] Live URL/public GitHub repository: deployment and publication need owner approval.
 
